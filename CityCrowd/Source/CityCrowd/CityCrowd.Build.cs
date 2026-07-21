@@ -18,11 +18,7 @@ public class CityCrowd : ModuleRules
             "NavigationSystem",
             "GameplayTasks",
             "CityGenerator",
-            "CrowdSystem"
-        });
-
-        PrivateDependencyModuleNames.AddRange(new string[]
-        {
+            "CrowdSystem",
             "Slate",
             "SlateCore"
         });

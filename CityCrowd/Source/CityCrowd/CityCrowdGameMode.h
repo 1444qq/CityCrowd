@@ -28,6 +28,10 @@ public:
     UFUNCTION(BlueprintCallable, Category = "CityCrowd")
     ACrowdManager* GetCrowdManager() const { return CrowdManager; }
 
+    /** 获取日常循环系统 */
+    UFUNCTION(BlueprintCallable, Category = "CityCrowd")
+    ADailyCycleSystem* GetDailyCycle() const { return DailyCycle; }
+
     /** 是否自动启动城市生成 */
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "CityCrowd")
     bool bAutoStartGeneration = true;
@@ -36,12 +40,30 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "CityCrowd")
     bool bAutoStartCrowd = true;
 
+    /** 是否启用飞行模式（用于验收俯瞰） */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "CityCrowd")
+    bool bStartInFlyMode = false;
+
+    // 默认类设置
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
+    TSubclassOf<APlayerController> PlayerControllerClass;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
+    TSubclassOf<APawn> DefaultPawnClass;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
+    TSubclassOf<AHUD> HUDClass;
+
 protected:
     /** 初始化城市 */
     void InitializeCity();
 
-    /** 初始化人群 */
-    void InitializeCrowd();
+    /** 城市生成完成后初始化人群 */
+    UFUNCTION()
+    void OnCityGenerationComplete(bool bSuccess);
+
+    /** 更新HUD数据 */
+    void UpdateHUD();
 
     /** 城市生成器 */
     UPROPERTY()
@@ -58,4 +80,7 @@ protected:
     /** 导航网格生成器 */
     UPROPERTY()
     ANavMeshGenerator* NavMeshGen;
+
+    /** 游戏是否已初始化完成 */
+    bool bGameInitialized = false;
 };

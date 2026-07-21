@@ -1,8 +1,8 @@
 {
     "FileVersion": 3,
     "EngineAssociation": "5.8",
-    "Category": "",
-    "Description": "程序化现代都市生成与人群AI系统 - CityCrowd",
+    "Category": "Game",
+    "Description": "现代都市沙盒 - 程序化城市生成 + 人群AI + 任务系统",
     "Modules": [
         {
             "Name": "CityCrowd",
@@ -21,69 +21,25 @@
         }
     ],
     "Plugins": [
-        {
-            "Name": "MassEntity",
-            "Enabled": true
-        },
-        {
-            "Name": "MassAI",
-            "Enabled": true
-        },
-        {
-            "Name": "MassGameplay",
-            "Enabled": true
-        },
-        {
-            "Name": "MassCrowd",
-            "Enabled": true
-        },
-        {
-            "Name": "MassNavigation",
-            "Enabled": true
-        },
-        {
-            "Name": "StateTree",
-            "Enabled": true
-        },
-        {
-            "Name": "GameplayStateTree",
-            "Enabled": true
-        },
-        {
-            "Name": "PCG",
-            "Enabled": true
-        },
-        {
-            "Name": "ProceduralMeshComponent",
-            "Enabled": true
-        },
-        {
-            "Name": "Niagara",
-            "Enabled": true
-        },
-        {
-            "Name": "StructUtils",
-            "Enabled": true
-        },
-        {
-            "Name": "ZoneGraph",
-            "Enabled": true
-        },
-        {
-            "Name": "SmartObjects",
-            "Enabled": true
-        },
-        {
-            "Name": "GameplayBehaviors",
-            "Enabled": true
-        },
-        {
-            "Name": "AISupport",
-            "Enabled": true
-        },
-        {
-            "Name": "NavigationSystem",
-            "Enabled": true
-        }
+        { "Name": "MassEntity", "Enabled": true },
+        { "Name": "MassAI", "Enabled": true },
+        { "Name": "MassGameplay", "Enabled": true },
+        { "Name": "MassCrowd", "Enabled": true },
+        { "Name": "MassNavigation", "Enabled": true },
+        { "Name": "StateTree", "Enabled": true },
+        { "Name": "GameplayStateTree", "Enabled": true },
+        { "Name": "PCG", "Enabled": true },
+        { "Name": "ProceduralMeshComponent", "Enabled": true },
+        { "Name": "Niagara", "Enabled": true },
+        { "Name": "StructUtils", "Enabled": true },
+        { "Name": "ZoneGraph", "Enabled": true },
+        { "Name": "SmartObjects", "Enabled": true },
+        { "Name": "GameplayBehaviors", "Enabled": true },
+        { "Name": "AISupport", "Enabled": true },
+        { "Name": "NavigationSystem", "Enabled": true },
+        { "Name": "EnhancedInput", "Enabled": true },
+        { "Name": "UMG", "Enabled": true },
+        { "Name": "ModelingComponents", "Enabled": true },
+        { "Name": "GeometryScripting", "Enabled": true }
     ]
 }
