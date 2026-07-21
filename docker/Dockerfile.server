@@ -1,0 +1,29 @@
+# CityCrowd Linux Dedicated Server Docker Image
+# 用于部署编译好的UE5 Server
+
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl3 \
+    libicu70 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -ms /bin/bash gameserver
+USER gameserver
+WORKDIR /home/gameserver
+
+# 复制编译好的Server文件
+COPY --chown=gameserver:gameserver LinuxServer/ ./
+
+# UE5 Server默认端口
+EXPOSE 7777/udp
+EXPOSE 7777/tcp
+
+# 启动参数可通过环境变量配置
+ENV UE_SERVER_MAP="/Game/Maps/CityMap"
+ENV UE_SERVER_PORT=7777
+ENV UE_SERVER_MAX_PLAYERS=64
+
+ENTRYPOINT ["./CityCrowdServer.sh"]
+CMD ["CityMap", "-log", "-port=7777"]

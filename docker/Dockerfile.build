@@ -1,0 +1,60 @@
+# CityCrowd UE5 Linux Server Docker Build
+# 用于在CloudStudio环境编译UE5 Linux Server
+
+FROM ubuntu:22.04
+
+# 环境变量
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=en_US.UTF-8
+
+# 安装基础依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    clang-18 \
+    lld-18 \
+    cmake \
+    ninja-build \
+    python3 \
+    python3-pip \
+    git \
+    git-lfs \
+    wget \
+    curl \
+    mono-complete \
+    mono-mcs \
+    libsdl2-dev \
+    libfreetype6-dev \
+    libfontconfig1-dev \
+    libharfbuzz-dev \
+    libpng-dev \
+    libjpeg-dev \
+    libcurl4-openssl-dev \
+    libx11-dev \
+    libxrandr-dev \
+    libxinerama-dev \
+    libxcursor-dev \
+    libxi-dev \
+    libwayland-dev \
+    libdrm-dev \
+    libxkbcommon-dev \
+    libegl1-mesa-dev \
+    libgles2-mesa-dev \
+    libssl-dev \
+    libicu-dev \
+    ca-certificates \
+    dos2unix \
+    && rm -rf /var/lib/apt/lists/*
+
+# 创建UE用户
+RUN useradd -ms /bin/bash ueuser
+USER ueuser
+WORKDIR /home/ueuser
+
+# 复制UE源码（需要在构建时挂载）
+# docker build --build-arg UE_SOURCE_PATH=/path/to/ue-source .
+
+# 编译引擎
+# RUN cd /home/ueuser/ue-source && ./Setup.sh && ./GenerateProjectFiles.sh && make -j$(nproc)
+
+# 默认命令
+CMD ["/bin/bash"]

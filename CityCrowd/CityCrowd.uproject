@@ -1,0 +1,89 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.8",
+    "Category": "",
+    "Description": "程序化现代都市生成与人群AI系统 - CityCrowd",
+    "Modules": [
+        {
+            "Name": "CityCrowd",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        },
+        {
+            "Name": "CityGenerator",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        },
+        {
+            "Name": "CrowdSystem",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ],
+    "Plugins": [
+        {
+            "Name": "MassEntity",
+            "Enabled": true
+        },
+        {
+            "Name": "MassAI",
+            "Enabled": true
+        },
+        {
+            "Name": "MassGameplay",
+            "Enabled": true
+        },
+        {
+            "Name": "MassCrowd",
+            "Enabled": true
+        },
+        {
+            "Name": "MassNavigation",
+            "Enabled": true
+        },
+        {
+            "Name": "StateTree",
+            "Enabled": true
+        },
+        {
+            "Name": "GameplayStateTree",
+            "Enabled": true
+        },
+        {
+            "Name": "PCG",
+            "Enabled": true
+        },
+        {
+            "Name": "ProceduralMeshComponent",
+            "Enabled": true
+        },
+        {
+            "Name": "Niagara",
+            "Enabled": true
+        },
+        {
+            "Name": "StructUtils",
+            "Enabled": true
+        },
+        {
+            "Name": "ZoneGraph",
+            "Enabled": true
+        },
+        {
+            "Name": "SmartObjects",
+            "Enabled": true
+        },
+        {
+            "Name": "GameplayBehaviors",
+            "Enabled": true
+        },
+        {
+            "Name": "AISupport",
+            "Enabled": true
+        },
+        {
+            "Name": "NavigationSystem",
+            "Enabled": true
+        }
+    ]
+}
