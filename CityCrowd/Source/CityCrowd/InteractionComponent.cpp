@@ -1,6 +1,7 @@
 #include "InteractionComponent.h"
 #include "CrowdNPC.h"
 #include "Engine/World.h"
+#include "TimerManager.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
 #include "DrawDebugHelpers.h"

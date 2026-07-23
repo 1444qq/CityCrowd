@@ -10,7 +10,7 @@ ACityGeneratorManager::ACityGeneratorManager()
     PrimaryActorTick.bCanEverTick = false;
 
     RoadMeshComponent = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("RoadMesh"));
-    RoadMeshComponent->SetupAttachment(RootComponent);
+    RootComponent = RoadMeshComponent;
 
     BuildingMeshComponent = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("BuildingMesh"));
     BuildingMeshComponent->SetupAttachment(RootComponent);

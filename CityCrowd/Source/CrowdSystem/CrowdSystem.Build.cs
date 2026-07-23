@@ -6,6 +6,8 @@ public class CrowdSystem : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+        // 仅声明当前模块实际直接使用的引擎模块。
+        // MassAI/MassCrowd/MassNavigation 仍由 .uproject 启用，供编辑器资产和后续 Trait 配置使用。
         PublicDependencyModuleNames.AddRange(new string[]
         {
             "Core",
@@ -15,23 +17,7 @@ public class CrowdSystem : ModuleRules
             "NavigationSystem",
             "GameplayTasks",
             "MassEntity",
-            "MassAI",
-            "MassGameplay",
-            "MassCrowd",
-            "MassNavigation",
             "MassCommon",
-            "MassMovement",
-            "MassRepresentation",
-            "MassLOD",
-            "MassActors",
-            "MassSpawner",
-            "StateTreeModule",
-            "GameplayStateTreeModule",
-            "StructUtils",
-            "ZoneGraph",
-            "SmartObjectsModule",
-            "GameplayBehaviorsModule",
-            "AnimToTexture",
             "CityGenerator"
         });
 

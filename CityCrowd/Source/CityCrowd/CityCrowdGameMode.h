@@ -44,15 +44,8 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "CityCrowd")
     bool bStartInFlyMode = false;
 
-    // 默认类设置
-    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
-    TSubclassOf<APlayerController> PlayerControllerClass;
-
-    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
-    TSubclassOf<APawn> DefaultPawnClass;
-
-    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Classes")
-    TSubclassOf<AHUD> HUDClass;
+    // PlayerControllerClass、DefaultPawnClass 与 HUDClass 继承自 AGameModeBase，
+    // 在构造函数中赋值，避免与父类 UPROPERTY 重名。
 
 protected:
     /** 初始化城市 */

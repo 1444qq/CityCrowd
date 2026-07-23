@@ -72,6 +72,7 @@ protected:
     void OnSprintStop();
     void OnInteract();
     void OnPause();
+    void OnToggleFly(const FInputActionValue& Value);
 
     /** 飞行模式 */
     bool bFlyMode = false;

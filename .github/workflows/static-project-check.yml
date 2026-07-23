@@ -1,0 +1,47 @@
+name: Static Project Check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  validate-project-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project descriptor JSON
+        run: python3 -m json.tool CityCrowd/CityCrowd.uproject >/dev/null
+      - name: Check generated header placement
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          errors = []
+          for header in Path('CityCrowd/Source').rglob('*.h'):
+              lines = header.read_text(encoding='utf-8').splitlines()
+              requires_generated_header = any(token in header.read_text(encoding='utf-8') for token in ('UCLASS', 'USTRUCT', 'UENUM', 'UINTERFACE'))
+              generated = [i for i, line in enumerate(lines) if '.generated.h' in line]
+              if requires_generated_header and len(generated) != 1:
+                  errors.append(f'{header}: expected exactly one generated header include')
+              elif generated and any(line.startswith('#include') for line in lines[generated[0] + 1:]):
+                  errors.append(f'{header}: generated header must be last include')
+          if errors:
+              print('\n'.join(errors))
+              raise SystemExit(1)
+          print('Generated-header placement checks passed.')
+          PY
+      - name: Reject duplicate reflected enum names
+        run: |
+          python3 - <<'PY'
+          import re
+          from collections import Counter
+          from pathlib import Path
+          names = []
+          for header in Path('CityCrowd/Source').rglob('*.h'):
+              text = header.read_text(encoding='utf-8')
+              names += re.findall(r'UENUM(?:\([^)]*\))?\s*enum\s+class\s+(\w+)', text)
+          duplicates = [name for name, count in Counter(names).items() if count > 1]
+          if duplicates:
+              raise SystemExit(f'Duplicate reflected enum names: {duplicates}')
+          print('Reflected enum uniqueness checks passed.')
+          PY

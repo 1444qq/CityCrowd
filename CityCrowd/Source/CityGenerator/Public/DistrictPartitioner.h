@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "CityGenerationParameters.h"
+#include "RoadNetworkGenerator.h"
 #include "DistrictPartitioner.generated.h"
 
 /** 城市区块数据 */
@@ -56,14 +57,12 @@ class CITYGENERATOR_API UDistrictPartitioner : public UObject
     GENERATED_BODY()
 
 public:
-    /** 执行区域划分 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
-    void PartitionDistricts(const FCityGenerationParameters& Params, 
-                           const TArray<class FRoadSegment>& RoadSegments,
-                           const TArray<class FRoadIntersection>& Intersections);
+    /** 执行区域划分（C++ 核心接口） */
+    void PartitionDistricts(const FCityGenerationParameters& Params,
+                           const TArray<FRoadSegment>& RoadSegments,
+                           const TArray<FRoadIntersection>& Intersections);
 
-    /** 获取所有城市区块 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
+    /** 获取所有城市区块（C++只读访问器） */
     const TArray<FCityBlock>& GetCityBlocks() const { return CityBlocks; }
 
     /** 获取指定类型的区块 */

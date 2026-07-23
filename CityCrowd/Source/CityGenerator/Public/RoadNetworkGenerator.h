@@ -65,12 +65,10 @@ public:
     UFUNCTION(BlueprintCallable, Category = "City Generation")
     void GenerateRoadNetwork(const FCityGenerationParameters& Params);
 
-    /** 获取所有道路段 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
+    /** 获取所有道路段（C++只读访问器） */
     const TArray<FRoadSegment>& GetRoadSegments() const { return RoadSegments; }
 
-    /** 获取所有交叉点 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
+    /** 获取所有交叉点（C++只读访问器） */
     const TArray<FRoadIntersection>& GetIntersections() const { return Intersections; }
 
     /** 获取道路覆盖率 (0-1) */

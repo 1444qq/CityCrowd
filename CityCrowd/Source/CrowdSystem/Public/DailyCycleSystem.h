@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "CrowdSystemParameters.h"
+#include "CityGenerationParameters.h"
 #include "DailyCycleSystem.generated.h"
 
 /** NPC日常活动 */

@@ -5,6 +5,7 @@
 #include "InputActionValue.h"
 #include "CrowdManager.h"
 #include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -60,8 +61,8 @@ void ACityCrowdPlayerController::SetupInputComponent()
         }
         if (FlyModeAction)
         {
-            EnhancedInput->BindAction(FlyModeAction, ETriggerEvent::Started, this, 
-                [this](const FInputActionValue&) { ToggleFlyMode(); });
+            EnhancedInput->BindAction(FlyModeAction, ETriggerEvent::Started, this,
+                &ACityCrowdPlayerController::OnToggleFly);
         }
         if (PauseAction)
         {
@@ -148,6 +149,11 @@ void ACityCrowdPlayerController::OnInteract()
     {
         Character->TryInteract();
     }
+}
+
+void ACityCrowdPlayerController::OnToggleFly(const FInputActionValue& Value)
+{
+    ToggleFlyMode();
 }
 
 void ACityCrowdPlayerController::OnPause()

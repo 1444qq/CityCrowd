@@ -1,5 +1,6 @@
 #include "CityCrowdHUD.h"
 #include "Engine/Canvas.h"
+#include "Engine/Engine.h"
 #include "Engine/Font.h"
 #include "CanvasItem.h"
 #include "CrowdManager.h"

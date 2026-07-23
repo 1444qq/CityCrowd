@@ -12,7 +12,6 @@ public class CityGenerator : ModuleRules
             "CoreUObject",
             "Engine",
             "ProceduralMeshComponent",
-            "PCG",
             "NavigationSystem",
             "AIModule"
         });

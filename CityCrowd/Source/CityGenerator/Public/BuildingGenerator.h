@@ -101,17 +101,14 @@ public:
     UFUNCTION(BlueprintCallable, Category = "City Generation")
     void InitializeVariants(const FCityGenerationParameters& Params);
 
-    /** 在城市区块中放置建筑 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
+    /** 在城市区块中放置建筑（C++核心接口） */
     void PlaceBuildings(const FCityGenerationParameters& Params,
                        const TArray<FCityBlock>& Blocks);
 
-    /** 获取所有建筑变体 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
+    /** 获取所有建筑变体（C++只读访问器） */
     const TArray<FBuildingVariant>& GetVariants() const { return Variants; }
 
-    /** 获取所有建筑实例 */
-    UFUNCTION(BlueprintCallable, Category = "City Generation")
+    /** 获取所有建筑实例（C++只读访问器） */
     const TArray<FBuildingInstance>& GetBuildingInstances() const { return BuildingInstances; }
 
     /** 获取建筑统计 */
